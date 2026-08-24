@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "student_name": "Nguyen Khanh Toan",
+    "student_id": "2A202601843",
+    "group_id": "2T1H",
+    "submitted_at": "2026-08-24 13:00:00.000"
+  },
+  "industry": "education-ai-tutor",
+  "product_context": {
+    "product_name": "Vin20K AI Tutor",
+    "product_stage": "production",
+    "problem_statement": "Học viên Vin AI 20K thường gặp khó khăn khi tự học qua bài giảng PDF: không hiểu một khái niệm, thiếu ví dụ thực tế, khó xác định nội dung liên quan trong slide và phải rời khỏi VLearn để tìm kiếm hoặc hỏi nguồn khác. Việc này làm gián đoạn flow học tập và tăng cognitive load, đặc biệt với các chủ đề AI có nhiều thuật ngữ và kiến thức liên kết",
+    "target_users": ["Học viên Vin AI 20K", "Lab Coach"],
+    "value_hypothesis": "Nếu cung cấp AI Tutor ngay trên màn hình PDF, có khả năng hiểu ngữ cảnh bài giảng đang xem và hỗ trợ giải thích, tóm tắt, đặt câu hỏi kiểm tra kiến thức và đưa ví dụ, thì học viên sẽ hiểu bài nhanh hơn, giảm việc rời khỏi VLearn và tăng mức độ chủ động trong quá trình học",
+    "in_scope": ["Hỏi đáp dựa trên nội dung PDF đang học", "Giải thích đoạn text/khái niệm được chọn", "Tóm tắt slide hoặc một section"],
+    "non_goals": ["Thay thế giảng viên/mentor", "Làm bài tập hoặc assignment thay học viên", "Đảm bảo câu trả lời đúng tuyệt đối ngoài phạm vi tài liệu"],
+    "user_journey_moment": "Tôi đang học một slide nhưng không hiểu một khái niệm -> Học viên chọn đoạn text/khái niệm -> bấm Hỏi AI Tutor -> AI giải thích dựa trên nội dung bài giảng -> học viên hỏi tiếp -> AI đưa ví dụ -> AI tạo 1–2 câu hỏi kiểm tra -> học viên tiếp tục bài học",
+    "target_launch_or_review_date": "2026-10-15",
+    "automation_level": "semi-automated",
+    "fallback_experience": "Khi AI không tìm thấy thông tin đủ tin cậy trong PDF: \"Mình chưa tìm thấy thông tin này trong bài giảng hiện tại. Bạn có thể thử hỏi về nội dung trong slide hoặc chuyển sang bài giảng liên quan.\" → hiển thị các slide/section liên quan nếu có. Với câu hỏi cần mentor: \"Câu hỏi này cần được mentor xác nhận.\" và cho phép gửi câu hỏi cho mentor.",
+    "decision_reversibility": "reversible"
+  },
+  "system_profile": {
+    "purpose": "Hỗ trợ học viên hiểu nội dung bài giảng PDF ngay trong luồng học tại VLearn bằng cách trả lời câu hỏi, giải thích khái niệm, tóm tắt và tạo câu hỏi kiểm tra bám sát nội dung tài liệu đang mở, giảm việc phải rời ứng dụng để tìm nguồn khác.",
+    "user_groups": [
+      "Học viên Vin AI 20K đang tự học trên VLearn",
+      "Lab Coach/mentor hỗ trợ lớp học",
+      "Đội vận hành nội dung khóa học trên VLearn"
+    ],
+    "decision_impact": "AI không chấm điểm, không đánh giá năng lực và không quyết định kết quả học tập. AI ảnh hưởng đến quyết định học tập của học viên: tiếp tục tự học, hỏi lại mentor, hay chuyển sang tài liệu/slide liên quan, dựa trên câu trả lời và gợi ý AI cung cấp.",
+    "data_types": [
+      "Nội dung bài giảng PDF/slide đang mở",
+      "Đoạn text/khái niệm học viên chọn hoặc câu hỏi tự nhập",
+      "Lịch sử hội thoại trong phiên học hiện tại",
+      "Metadata khóa học (mã lớp, tên bài giảng, mốc thời gian)"
+    ],
+    "deployment_context": "Tính năng embedded trong nền tảng VLearn nội bộ, dùng trong giờ tự học và giờ lab; học viên truy cập qua trình duyệt/app VLearn hiện có, không phải chatbot công khai độc lập, không tiếp cận người dùng ngoài chương trình.",
+    "target_markets": ["Việt Nam - học viên nội bộ chương trình Vin AI 20K"],
+    "system_boundary": {
+      "model": "LLM nền tảng bên thứ ba (dạng API, ví dụ Claude/GPT) dùng kỹ thuật retrieval-augmented generation trên nội dung PDF bài giảng đang mở; không fine-tune trên dữ liệu học viên.",
+      "application": "Tính năng AI Tutor tích hợp trong VLearn: chọn đoạn text trên PDF, side-panel hội thoại, nút 'Hỏi AI Tutor', hiển thị câu hỏi kiểm tra và gợi ý slide/section liên quan khi fallback.",
+      "people": [
+        "Học viên sử dụng trực tiếp",
+        "Lab Coach/mentor xử lý câu hỏi được escalate",
+        "Giảng viên sở hữu và cập nhật nội dung PDF gốc",
+        "Đội vận hành/kỹ thuật VLearn giám sát hệ thống"
+      ],
+      "vendors": ["Nhà cung cấp LLM API bên thứ ba", "Hạ tầng lưu trữ và triển khai nội bộ của VLearn"],
+      "upstream_inputs": [
+        "File PDF bài giảng do giảng viên tải lên VLearn",
+        "Đoạn text/khái niệm học viên chọn hoặc câu hỏi tự nhập",
+        "Lịch sử hội thoại trong phiên hiện tại"
+      ],
+      "downstream_decisions": [
+        "Học viên quyết định tiếp tục tự học hay dừng lại hỏi mentor",
+        "Học viên quyết định có tin câu trả lời để làm bài/lab tiếp theo hay không",
+        "Mentor quyết định có cần bổ sung giải thích trực tiếp trên lớp cho câu hỏi được escalate hay không"
+      ]
+    }
+  },
+  "industry_risk_snapshot": {
+    "harm_severity": 2,
+    "high_stakes": 2,
+    "sensitive_data": 2,
+    "affected_scale": 2,
+    "human_review_need": 3,
+    "rationale": "harm_severity=2: nếu AI giải thích sai một khái niệm, học viên hiểu nhầm tạm thời nhưng không ảnh hưởng sức khỏe, an toàn hay sinh kế, và có thể sửa lại khi đọc slide gốc hoặc hỏi mentor. high_stakes=2: AI không quyết định điểm số, đánh giá năng lực hay kết quả tốt nghiệp; tác động chỉ gián tiếp đến việc học nếu học viên tin sai thông tin mà không đối chiếu lại. sensitive_data=2: hệ thống chỉ xử lý nội dung bài giảng nội bộ và lịch sử hội thoại học tập, không thu thập dữ liệu sức khỏe hay tài chính, nhưng câu hỏi của học viên có thể hé lộ điểm yếu kiến thức nên vẫn cần giới hạn truy cập nội bộ. affected_scale=2: phạm vi giới hạn trong học viên và mentor của chương trình Vin AI 20K, không phải sản phẩm công khai quy mô lớn. human_review_need=3: câu trả lời được tạo và hiển thị real-time, không qua review trước khi tới học viên, và các chủ đề AI có nhiều khái niệm dễ nhầm lẫn nên cần escalation path tới mentor rõ ràng cùng giám sát định kỳ chất lượng câu trả lời."
+  },
+  "legal_classification": {
+    "vietnam": {
+      "status": "uncertain-requires-legal-review",
+      "rationale": "Nghị định về quản lý AI tại Việt Nam đang trong quá trình xây dựng và danh mục hệ thống AI rủi ro cao chưa được ban hành chính thức, nên chưa thể tự phân loại chắc chắn. Sản phẩm xử lý dữ liệu học tập và lịch sử hội thoại của học viên nội bộ nên vẫn cần đối chiếu với Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân trước khi mở rộng ngoài phạm vi pilot nội bộ.",
+      "source_ids": ["SRC-01"]
+    },
+    "eu": {
+      "status": "uncertain-requires-legal-review",
+      "rationale": "Sản phẩm hiện chỉ triển khai nội bộ cho học viên Việt Nam nên EU AI Act chưa áp dụng trực tiếp, nhưng nếu chương trình mở rộng cho học viên hoặc đối tác tại EU thì cần rà soát lại vì AI dùng trong giáo dục (đánh giá/hỗ trợ học tập) có thể rơi vào nhóm Annex III high-risk tuỳ chức năng cụ thể, cần luật sư xác nhận trước khi mở rộng thị trường.",
+      "source_ids": ["SRC-02"]
+    },
+    "other_markets": "Chưa đánh giá vì sản phẩm hiện chỉ triển khai nội bộ cho học viên chương trình Vin AI 20K tại Việt Nam, không có kế hoạch mở rộng sang thị trường khác trong giai đoạn này.",
+    "legal_review_required": true
+  },
+  "product_metrics": {
+    "success_kpi": "Tỷ lệ học viên hoàn thành slide sau khi dùng AI Tutor tăng lên tối thiểu 80% mỗi tuần học, không giảm so với baseline trước khi có tính năng.",
+    "risk_kri": "Tỷ lệ câu trả lời bị học viên hoặc mentor gắn cờ là sai/gây hiểu nhầm giữ dưới 3% tổng số lượt hỏi mỗi tuần.",
+    "guardrail_metric": "Số lượt AI đưa ra khẳng định ngoài phạm vi nội dung PDF đang mở (không có căn cứ trong tài liệu) bằng 0 trong mỗi kỳ báo cáo sản xuất.",
+    "review_cadence": "Rà soát hàng tuần trong 4 tuần đầu triển khai, sau đó hàng tháng; rà soát bổ sung ngay khi có sự cố học viên phản ánh, đổi model nền tảng hoặc thay đổi nội dung khóa học."
+  },
+  "release_decision": {
+    "accountable_product_owner": "Product Owner - VLearn Learning Experience",
+    "risk_acceptance_owner": "Trưởng chương trình Vin AI 20K",
+    "independent_reviewer": "Hội đồng Responsible AI Review nội bộ VinUni",
+    "decision": "conditional-go",
+    "release_blockers": ["GAP-01: Chưa hoàn tất rà soát pháp lý và ký xác nhận phân loại rủi ro AI tại Việt Nam trước khi mở rộng ngoài pilot nội bộ"],
+    "release_conditions": ["Không tự động chấm điểm hay đánh giá năng lực học viên", "Luôn hiển thị đường dẫn escalate tới mentor khi AI không đủ tin cậy", "Giám sát hàng tuần tỷ lệ câu trả lời bị gắn cờ sai trong 4 tuần đầu"],
+    "next_review_trigger": "Rà soát lại khi đạt ngưỡng KRI vượt 3%, có sự cố học viên phản ánh nghiêm trọng, đổi model nền tảng, hoặc đến ngày 2026-10-15 target launch.",
+    "residual_risk_rationale": "Rủi ro còn lại ở mức chấp nhận được vì AI chỉ hỗ trợ giải thích nội dung PDF đang mở, không chấm điểm hay quyết định kết quả học tập, luôn có fallback rõ ràng và escalation tới mentor khi không đủ tin cậy, cùng giám sát định kỳ tỷ lệ câu trả lời sai."
+  }
+}
